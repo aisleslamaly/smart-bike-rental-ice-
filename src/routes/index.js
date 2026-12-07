@@ -8,3 +8,4 @@ module.exports = router;
 router.use('/auth', require('./auth.routes'));
 router.use('/users', require('./user.routes'));
 router.use('/stations', require('./station.routes'));
+router.use('/bikes', require('./bike.routes'));
