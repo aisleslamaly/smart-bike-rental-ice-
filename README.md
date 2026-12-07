@@ -19,3 +19,45 @@ Smart Bike Rental App — GIU Software Engineering
 - DBMS: PostgreSQL 16/17
 - Database name: smart_bike_rental_ice
 - Scripts are in the ‘schema/‘ folder; run them in numeric order.
+
+## Backend (Milestone 3)
+
+Node.js + Express API on the PostgreSQL schema from Milestone 2, secured with JWT.
+
+### How to run
+1. `npm install`
+2. Copy `.env.example` to `.env` and fill in `DATABASE_URL`, `JWT_SECRET` and `DEVICE_KEY`
+3. Run the scripts in `schema/` in the pgAdmin Query Tool (database `smart_bike_rental`)
+4. `npm run dev` -> API on `http://localhost:3000/api`
+
+To create an admin: register normally, then run `UPDATE users SET role = 'admin' WHERE email = '...';` and log in again.
+
+### Postman
+- Collection link: https://www.postman.com/aisleslam2008-6438615/smart-bike-rental-api/collection/5kx9n7w/smart-bike-rental-api
+- Exported collection (v2.1): `postman/smart-bike-rental.postman_collection.json`
+- Before running, set `riderPassword`, `adminPassword` and `deviceKey` in the collection's Variables tab, then run the whole collection in the Collection Runner.
+
+### Endpoints -> user stories
+| Method | Endpoint | Access | User story |
+|---|---|---|---|
+| POST | /api/auth/register | public | US-003 |
+| POST | /api/auth/login | public | US-003 |
+| GET | /api/users/me | JWT | US-004 |
+| PATCH | /api/users/me | JWT | US-004 |
+| GET | /api/users/me/stats | JWT | US-004 |
+| GET | /api/stations | JWT | US-004 |
+| POST | /api/stations | admin | US-004 |
+| GET | /api/bikes | JWT | US-005 |
+| POST | /api/bikes | admin | US-005 |
+| PATCH | /api/bikes/:id/status | admin | US-005 |
+| POST | /api/bikes/:id/unlock | rider | US-005 |
+| GET | /api/bikes/:id/lock-status | device | US-005 |
+| POST | /api/bikes/:id/location | device | US-005 |
+| GET | /api/bikes/:id/location | JWT | US-005 |
+| POST | /api/rentals/:id/end | JWT | US-006 |
+| GET | /api/rentals/history | JWT | US-006 |
+| POST | /api/reports | JWT | US-006 |
+| GET | /api/reports | admin | US-006 |
+| GET | /api/admin/stats | admin | US-006 |
+
+Authentication middleware (`src/middleware/auth.js`, `src/middleware/deviceAuth.js`) was written with GitHub Copilot; see `docs/copilot/`.
