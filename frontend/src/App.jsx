@@ -1,20 +1,76 @@
-import { useEffect, useState } from "react";
-import api from "./api/client";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate,
+  Link,
+} from "react-router-dom";
 
-function App() {
-  const [status, setStatus] = useState("Connecting...");
+import { AuthProvider, useAuth } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
+import "./App.css";
 
-  useEffect(() => {
-    api.get("/health")
-      .then(() => setStatus("Backend connected successfully!"))
-      .catch(() => setStatus("Connection failed"));
-  }, []);
+function Navbar() {
+  const { user, logout } = useAuth();
+
+  if (!user) return null;
 
   return (
-    <div style={{ textAlign: "center", padding: "50px" }}>
-      <h1>Smart Bike Rental</h1>
-      <h2>{status}</h2>
-    </div>
+    <nav className="navbar">
+      <strong>Smart Bike Rental</strong>
+
+      <Link to="/stations">Stations</Link>
+      <Link to="/bikes">Bikes</Link>
+      <Link to="/history">History</Link>
+      <Link to="/profile">Profile</Link>
+      <Link to="/reports">Report Damage</Link>
+
+      {user.role === "admin" && (
+        <Link to="/admin">Admin</Link>
+      )}
+
+      <button onClick={logout}>Logout</button>
+    </nav>
+  );
+}
+
+function Placeholder({ title }) {
+  return (
+    <main className="page">
+      <h1>{title}</h1>
+    </main>
+  );
+}
+
+function App() {
+  return (
+    <BrowserRouter>
+      <AuthProvider>
+        <Navbar />
+
+        <Routes>
+          <Route path="/" element={<Navigate to="/stations" replace />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Register />} />
+
+          <Route element={<ProtectedRoute />}>
+            <Route path="/stations" element={<Placeholder title="Stations" />} />
+            <Route path="/bikes" element={<Placeholder title="Bikes" />} />
+            <Route path="/history" element={<Placeholder title="Rental History" />} />
+            <Route path="/profile" element={<Placeholder title="My Profile" />} />
+            <Route path="/reports" element={<Placeholder title="Report Damage" />} />
+          </Route>
+
+          <Route element={<ProtectedRoute adminOnly />}>
+            <Route path="/admin" element={<Placeholder title="Admin Dashboard" />} />
+          </Route>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 
