@@ -7,6 +7,7 @@ import {
 } from "react-router-dom";
 
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import OfflineBanner from "./components/OfflineBanner";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
@@ -48,6 +49,7 @@ function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
+        <OfflineBanner />
         <Navbar />
 
         <Routes>

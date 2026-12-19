@@ -1,5 +1,10 @@
 import { createContext, useContext, useState, useEffect } from "react";
 import api from "../api/client";
+import {
+  clearPrivateApiCaches,
+  privateUserKey,
+  setPrivateApiCacheUser,
+} from "../utils/privateApiCache";
 
 const AuthContext = createContext(null);
 
@@ -24,6 +29,16 @@ export function AuthProvider({ children }) {
     readToken(localStorage.getItem("token"))
   );
 
+  useEffect(() => {
+    const payload = readToken(localStorage.getItem("token"));
+
+    if (payload) {
+      setPrivateApiCacheUser(privateUserKey(payload));
+    } else {
+      clearPrivateApiCaches();
+    }
+  }, []);
+
   async function login(email, password) {
     const response = await api.post("/auth/login", {
       email,
@@ -38,12 +53,14 @@ export function AuthProvider({ children }) {
     }
 
     localStorage.setItem("token", token);
+    setPrivateApiCacheUser(privateUserKey(payload));
     setUser(payload);
     return payload;
   }
 
   function logout() {
     localStorage.removeItem("token");
+    clearPrivateApiCaches();
     setUser(null);
   }
 
