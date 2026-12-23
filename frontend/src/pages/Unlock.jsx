@@ -18,7 +18,9 @@ export default function Unlock() {
     try {
       if (inst.isScanning) await inst.stop();
       await inst.clear();
-    } catch {}
+    } catch {
+      // Scanner cleanup can fail if it has already stopped.
+    }
     scannerRef.current = null;
     setScanning(false);
   };
