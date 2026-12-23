@@ -1,12 +1,11 @@
-import { createContext, useContext, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
+import AuthContext from "./auth-context";
 import api from "../api/client";
 import {
   clearPrivateApiCaches,
   privateUserKey,
   setPrivateApiCacheUser,
 } from "../utils/privateApiCache";
-
-const AuthContext = createContext(null);
 
 function readToken(token) {
   try {
@@ -81,8 +80,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }
