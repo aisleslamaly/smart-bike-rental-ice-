@@ -19,6 +19,8 @@ import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import Register from "./pages/Register";
 import Report from "./pages/Report";
+import Stations from "./pages/Stations";
+import Bikes from "./pages/Bikes";
 import "./App.css";
 
 function Navbar() {
@@ -71,8 +73,8 @@ function App() {
           <Route path="/register" element={<Register />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route path="/stations" element={<Placeholder title="Stations" />} />
-            <Route path="/bikes" element={<Placeholder title="Bikes" />} />
+            <Route path="/stations" element={<Stations />} />
+            <Route path="/bikes" element={<Bikes />} />
             <Route path="/history" element={<History />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/reports" element={<Report />} />
