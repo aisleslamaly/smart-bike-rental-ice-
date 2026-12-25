@@ -25,7 +25,7 @@ export default function Stations() {
   }, []);
 
   const filtered = stations.filter((s) =>
-    (s.name || "").toLowerCase().includes(search.toLowerCase())
+    (s.name || s.station_name || "").toLowerCase().includes(search.toLowerCase())
   );
 
   if (loading) return <p>Loading stations...</p>;
@@ -44,7 +44,7 @@ export default function Stations() {
           const free = s.available_bikes ?? s.bikes_available ?? 0;
           return (
             <li key={id}>
-              <strong>{s.name}</strong> — {free} bikes free
+              <strong>{s.name || s.station_name}</strong> — {free} bikes free
               <button onClick={() => navigate(`/bikes?stationId=${id}`)}>Bikes</button>
             </li>
           );
