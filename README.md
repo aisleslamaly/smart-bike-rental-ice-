@@ -61,3 +61,33 @@ To create an admin: register normally, then run `UPDATE users SET role = 'admin'
 | GET | /api/admin/stats | admin | US-006 |
 
 Authentication middleware (`src/middleware/auth.js`, `src/middleware/deviceAuth.js`) was written with GitHub Copilot; see `docs/copilot/`.
+
+## Frontend
+
+React + Vite single-page app, installable as a PWA (manifest, service worker, offline page, offline banner).
+
+**Deployed app:** https://charismatic-renewal-production-c1e4aaef.up.railway.app
+**API:** https://smart-bike-rental-ice-production.up.railway.app/api
+
+### Run locally
+cd frontend, then: npm install, create .env with VITE_API_URL=http://localhost:3000/api, then npm run dev
+
+### Pages and user stories
+| Page | Route | Story |
+|---|---|---|
+| Register | /register | US-003 |
+| Login | /login | US-003 |
+| Stations | /stations | US-004 |
+| Bikes | /bikes | US-005 |
+| Unlock | /unlock/:bikeId | US-005 |
+| Active ride | /ride | US-005, US-006 |
+| History | /history | US-006 |
+| Profile | /profile | US-004 |
+| Report damage | /report | US-006 |
+| Admin stations | /admin/stations | US-004 |
+| Admin bikes | /admin/bikes | US-005 |
+| Admin reports | /admin/reports | US-006 |
+| Admin statistics | /admin/stats | US-006 |
+
+### PWA notes
+Only GET data (stations, bikes, profile, history) is cached. Unlock, end ride, reports and admin actions always go to the network. The PWA files were built with GitHub Copilot, and screenshots plus test evidence are in docs/copilot/.
