@@ -28,20 +28,20 @@ export default function Unlock() {
   useEffect(() => () => { stopScanner(); }, []);
 
   const unlockBike = async (qrPayload) => {
-    if (!navigator.onLine) return setError("Offline. Unlock requires internet.");
+    if (!navigator.onLine) return setError("You are offline. Unlocking a bike needs internet.");
     setSubmitting(true);
     setError("");
     try {
-      const res = await api.post(`/bikes/${bikeId}/unlock`, { qr_code: qrPayload });
+      const res = await api.post(`/bikes/${bikeId}/unlock`, { qr_payload: qrPayload });
       const data = res.data?.rental || res.data || {};
       await stopScanner();
       navigate("/ride", { state: { bikeId, rentalId: data.rental_id ?? data.id } });
     } catch (err) {
       const status = err?.response?.status;
-      if (!err?.response) setError("Offline or network error.");
-      else if (status === 400) setError(err.response.data?.message || "Invalid QR code.");
-      else if (status === 409) setError(err.response.data?.message || "Bike taken or active rental.");
-      else setError(err.response.data?.message || "Unlock failed.");
+      if (!err?.response) setError("Network error. Check your connection.");
+      else if (status === 400) setError(err.response.data?.error || err.response.data?.message || "Invalid QR code.");
+      else if (status === 409) setError(err.response.data?.error || err.response.data?.message || "This bike is taken, or you already have an active ride.");
+      else setError(err.response.data?.error || err.response.data?.message || "Unlock failed.");
     } finally {
       setSubmitting(false);
     }
@@ -49,6 +49,7 @@ export default function Unlock() {
 
   const startScanner = async () => {
     if (scannerRef.current) return;
+    setError("");
     const inst = new Html5Qrcode("qr-reader");
     scannerRef.current = inst;
     setScanning(true);
@@ -58,34 +59,47 @@ export default function Unlock() {
         unlockBike(text);
       });
     } catch {
-      setError("Camera unavailable. Enter code manually.");
+      setError("Camera unavailable. Enter the code manually.");
       await stopScanner();
     }
   };
 
   return (
-    <div>
-      <h2>Unlock Bike #{bikeId}</h2>
-      <div id="qr-reader" style={{ width: 280 }} />
-      {!scanning ? (
-        <button type="button" onClick={startScanner}>Scan QR</button>
-      ) : (
-        <button type="button" onClick={stopScanner}>Stop Camera</button>
-      )}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          code.trim() ? unlockBike(code.trim()) : setError("Enter a QR code.");
-        }}
-      >
-        <input
-          value={code}
-          onChange={(e) => setCode(e.target.value)}
-          placeholder="Manual QR code"
-        />
-        <button type="submit" disabled={submitting}>Unlock</button>
-      </form>
-      {error && <p>{error}</p>}
+    <div className="page narrow">
+      <h1>Unlock bike #{bikeId}</h1>
+
+      <div className="panel">
+        <h3>Scan the QR code</h3>
+        <p className="card-sub">Point your camera at the code on the bike.</p>
+        <div id="qr-reader" />
+        {!scanning ? (
+          <button type="button" className="full" onClick={startScanner}>Scan QR code</button>
+        ) : (
+          <button type="button" className="btn-secondary full" onClick={stopScanner}>Stop camera</button>
+        )}
+      </div>
+
+      <div className="panel">
+        <h3>Or enter the code</h3>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            code.trim() ? unlockBike(code.trim()) : setError("Enter the bike's QR code.");
+          }}
+        >
+          <input
+            value={code}
+            onChange={(e) => setCode(e.target.value)}
+            placeholder="QR code printed on the bike"
+          />
+          <button type="submit" className="full" disabled={submitting}>
+            {submitting ? "Unlocking..." : "Unlock bike"}
+          </button>
+        </form>
+      </div>
+
+      {error && <p className="error">{error}</p>}
+      <button type="button" className="btn-secondary" onClick={() => navigate(-1)}>← Back</button>
     </div>
   );
 }

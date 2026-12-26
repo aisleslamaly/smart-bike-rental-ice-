@@ -28,28 +28,48 @@ export default function Stations() {
     (s.name || s.station_name || "").toLowerCase().includes(search.toLowerCase())
   );
 
-  if (loading) return <p>Loading stations...</p>;
-  if (error) return <p>{error}</p>;
+  if (loading) return <p className="loading">Loading stations...</p>;
+  if (error) return <p className="error">{error}</p>;
 
   return (
-    <div>
+    <div className="page">
+      <h1>Stations</h1>
+      <p className="card-sub" style={{ marginTop: -8, marginBottom: 16 }}>
+        Pick a station to see its available bikes.
+      </p>
+
       <input
         value={search}
         onChange={(e) => setSearch(e.target.value)}
         placeholder="Search station"
       />
-      <ul>
-        {filtered.map((s) => {
-          const id = s.id ?? s.station_id;
-          const free = s.available_bikes ?? s.bikes_available ?? 0;
-          return (
-            <li key={id}>
-              <strong>{s.name || s.station_name}</strong> — {free} bikes free
-              <button onClick={() => navigate(`/bikes?stationId=${id}`)}>Bikes</button>
-            </li>
-          );
-        })}
-      </ul>
+
+      {filtered.length === 0 ? (
+        <p className="empty">No stations match "{search}".</p>
+      ) : (
+        <ul className="grid">
+          {filtered.map((s) => {
+            const id = s.id ?? s.station_id;
+            const free = s.available_bikes ?? s.bikes_available ?? 0;
+            return (
+              <li key={id} className="card">
+                <div>
+                  <div className="card-title">{s.name || s.station_name}</div>
+                  <span className={free > 0 ? "badge" : "badge badge-empty"}>
+                    {free} {free === 1 ? "bike" : "bikes"} free
+                  </span>
+                </div>
+                <button
+                  onClick={() => navigate(`/bikes?stationId=${id}`)}
+                  disabled={free === 0}
+                >
+                  View bikes
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </div>
   );
 }
