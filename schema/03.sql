@@ -40,9 +40,9 @@ VALUES
 -- 3. STATIONS SEED DATA
 INSERT INTO stations (station_name, latitude, longitude, capacity, station_status, is_return_eligible)
 VALUES 
-('Central Square Terminal', 42.365100, -71.103500, 20, 'active', TRUE),
-('Harvard Yard Hub', 42.377000, -71.116700, 15, 'active', TRUE),
-('MIT Media Lab Station', 42.360100, -71.087300, 25, 'active', TRUE);
+('GIU Main Gate', 42.365100, -71.103500, 20, 'active', TRUE),
+('NAC Monorail Station', 42.377000, -71.116700, 15, 'active', TRUE),
+('GIU Gate 10', 42.360100, -71.087300, 25, 'active', TRUE);
 
 -- 4. BIKES SEED DATA (station_ids 1, 2, 3 exist from above)
 INSERT INTO bikes (station_id, bike_number, qr_code, bike_type, model, battery_level, bike_status, price_per_minute)
