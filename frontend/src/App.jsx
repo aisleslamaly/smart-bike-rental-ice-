@@ -1,9 +1,10 @@
+import { useState } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
   Navigate,
-  Link,
+  NavLink,
 } from "react-router-dom";
 
 import { AuthProvider } from "./context/AuthContext";
@@ -21,33 +22,55 @@ import Register from "./pages/Register";
 import Report from "./pages/Report";
 import Stations from "./pages/Stations";
 import Bikes from "./pages/Bikes";
+import Unlock from "./pages/Unlock";
+import Ride from "./pages/Ride";
+import RideSummary from "./pages/Ridesummary";
 import "./App.css";
 
 function Navbar() {
   const { user, logout } = useAuth();
+  const [open, setOpen] = useState(false);
 
   if (!user) return null;
 
+  const close = () => setOpen(false);
+
   return (
     <nav className="navbar">
-      <strong>Smart Bike Rental</strong>
+      <div className="nav-top">
+        <NavLink to="/stations" className="nav-brand" onClick={close}>
+          Smart Bike Rental
+        </NavLink>
+        <button
+          className="nav-toggle"
+          onClick={() => setOpen((o) => !o)}
+          aria-label="Open menu"
+        >
+          ☰
+        </button>
+      </div>
 
-      <Link to="/stations">Stations</Link>
-      <Link to="/bikes">Bikes</Link>
-      <Link to="/history">History</Link>
-      <Link to="/profile">Profile</Link>
-      <Link to="/reports">Report Damage</Link>
+      <div className={open ? "nav-links open" : "nav-links"}>
+        <NavLink to="/stations" onClick={close}>Stations</NavLink>
+        <NavLink to="/bikes" onClick={close}>Bikes</NavLink>
+        <NavLink to="/history" onClick={close}>History</NavLink>
+        <NavLink to="/profile" onClick={close}>Profile</NavLink>
+        <NavLink to="/reports" onClick={close}>Report Damage</NavLink>
 
-      {user.role === "admin" && (
-        <>
-          <Link to="/admin/stats">Admin Statistics</Link>
-          <Link to="/admin/stations">Manage Stations</Link>
-          <Link to="/admin/bikes">Manage Bikes</Link>
-          <Link to="/admin/reports">Manage Reports</Link>
-        </>
-      )}
+        {user.role === "admin" && (
+          <>
+            <span className="nav-divider">Admin</span>
+            <NavLink to="/admin/stats" onClick={close}>Statistics</NavLink>
+            <NavLink to="/admin/stations" onClick={close}>Stations</NavLink>
+            <NavLink to="/admin/bikes" onClick={close}>Bikes</NavLink>
+            <NavLink to="/admin/reports" onClick={close}>Reports</NavLink>
+          </>
+        )}
 
-      <button onClick={logout}>Logout</button>
+        <button className="btn-secondary nav-logout" onClick={logout}>
+          Logout
+        </button>
+      </div>
     </nav>
   );
 }
@@ -78,6 +101,9 @@ function App() {
             <Route path="/history" element={<History />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/reports" element={<Report />} />
+            <Route path="/unlock/:bikeId" element={<Unlock />} />
+<Route path="/ride" element={<Ride />} />
+<Route path="/summary" element={<RideSummary />} />
           </Route>
 
           <Route element={<ProtectedRoute adminOnly />}>

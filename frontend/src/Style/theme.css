@@ -1,0 +1,166 @@
+/* ===== Design tokens: change these to restyle the whole app ===== */
+:root {
+  --gold: #B8812A;
+  --gold-dark: #96691F;
+  --red: #C8282B;
+  --surface: #F7F5F0;
+  --card: #FFFFFF;
+  --ink: #111111;
+  --muted: #6B6B6B;
+  --border: #E6E1D6;
+
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--surface);
+  color: var(--ink);
+  line-height: 1.5;
+}
+h1, h2, h3 { margin: 0 0 var(--space-2); line-height: 1.2; }
+h1 { font-size: 1.6rem; }
+a { color: var(--gold); text-decoration: none; }
+
+/* Keeps content from stretching across wide screens */
+.page {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-2);
+}
+
+/* ===== Buttons ===== */
+button, .btn {
+  font: inherit;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 18px;
+  background: var(--gold);
+  color: #fff;
+  cursor: pointer;
+}
+button:hover, .btn:hover { background: var(--gold-dark); }
+.btn-secondary { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+.btn-danger { background: var(--red); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ===== Inputs ===== */
+input, select, textarea {
+  font: inherit;
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  margin-bottom: var(--space-2);
+}
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--gold); border-color: transparent; }
+
+/* ===== Cards and grid ===== */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.card-title { font-weight: 700; font-size: 1.05rem; }
+.card-sub { color: var(--muted); font-size: 0.9rem; }
+
+/* Small coloured label, e.g. "3 bikes" or a status */
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #F3E7D3;
+  color: var(--gold-dark);
+}
+.badge-empty { background: #F6D9D9; color: var(--red); }
+
+/* ===== Messages ===== */
+.empty, .error, .loading { text-align: center; padding: var(--space-3); color: var(--muted); }
+.error { color: var(--red); }
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+  h1 { font-size: 1.35rem; }
+  .card { flex-direction: column; align-items: flex-start; }
+  .card button { width: 100%; }
+}
+/* ===== Navbar ===== */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 10px var(--space-3);
+  background: var(--card);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.nav-top { display: flex; align-items: center; justify-content: space-between; }
+.nav-brand { font-weight: 800; font-size: 1.15rem; color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.nav-links a {
+  padding: 8px 12px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+}
+.nav-links a:hover { background: var(--surface); }
+.nav-links a.active { background: #F3E7D3; color: var(--gold-dark); }
+.nav-divider {
+  margin-left: 8px;
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.nav-logout { margin-left: 8px; padding: 8px 14px; }
+.btn-secondary:hover { background: #F3E7D3; }
+.nav-toggle {
+  display: none;
+  background: transparent;
+  color: var(--ink);
+  font-size: 1.5rem;
+  padding: 4px 10px;
+}
+.nav-toggle:hover { background: var(--surface); }
+
+/* Phones and small tablets: links collapse behind the menu button */
+@media (max-width: 900px) {
+  .navbar { flex-direction: column; align-items: stretch; padding: 10px var(--space-2); }
+  .nav-toggle { display: block; }
+  .nav-links { display: none; flex-direction: column; align-items: stretch; }
+  .nav-links.open { display: flex; }
+  .nav-divider { border-left: none; margin: 8px 0 0; padding: 0 12px; }
+  .nav-logout { margin: 8px 0 0; }
+}
